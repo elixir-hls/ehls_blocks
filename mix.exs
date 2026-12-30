@@ -1,18 +1,21 @@
-defmodule EHLSI2S.MixProject do
+defmodule EHLSBlocks.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :ehls_i2s,
+      app: :ehls_blocks,
       version: "0.2.0",
       elixir: "~> 1.18",
       elixirc_paths: ["lib"],
+      # lcd.erl
+      erlc_paths: ["lib"],
+      erlc_options: if(Mix.env() == :test, do: [:debug_info, {:d, :TEST}], else: [:debug_info]),
       deps: deps(),
-      description: "I2S audio for Elixir HLS on the Tang Primer 25K: a pipeline sink for I2S amplifiers such as the MAX98357A",
+      description: "Elixir HLS blocks for I2S audio output and ILI9486 displays with XPT2046 touch",
       package: [
         licenses: ["Apache-2.0"],
-        links: %{"GitHub" => "https://github.com/elixir-hls/ehls_i2s"},
-        files: ~w(gateware lib mix.exs README.md CHANGELOG.md LICENSE),
+        links: %{"GitHub" => "https://github.com/elixir-hls/ehls_blocks"},
+        files: ~w(docs examples csr_headers.json gateware lib src mix.exs README.md CHANGELOG.md LICENSE),
         exclude_patterns: [~r/__pycache__/, ~r/\.pyc$/]
       ]
     ]
